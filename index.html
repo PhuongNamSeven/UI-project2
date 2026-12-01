@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plug Streaming - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="lib/d3.v7.min.js"></script>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="img/PlugStreaming.png" alt="Plug Streaming logo">
+      <span>PLUG STREAMING</span>
+    </div>
+    <nav>
+      <a href="#kpis" class="nav-link active"><span class="nav-icon">▦</span>Overview</a>
+      <a href="#charts" class="nav-link"><span class="nav-icon">◔</span>Charts</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <!-- single value -->
+    <section id="kpis" class="kpi-row">
+      <div class="kpi-card">
+        <p class="kpi-label">CATEGORY WITH MOST FOLLOWERS</p>
+        <h3 id="kpi-category">-</h3>
+        <p class="kpi-sub" id="kpi-category-sub"></p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">COUNTRY WITH MOST YOUTUBERS</p>
+        <h3 id="kpi-country">-</h3>
+        <p class="kpi-sub" id="kpi-country-sub"></p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">CHANNEL WITH MOST SUBSCRIBERS</p>
+        <h3 id="kpi-channel">-</h3>
+        <p class="kpi-sub" id="kpi-channel-sub"></p>
+      </div>
+    </section>
+
+    <section id="charts" class="chart-grid">
+      <!-- chart1 - donut -->
+      <article class="chart-card">
+        <h2>Share of top channels by category</h2>
+        <p class="hint">Hover a legend item or a slice to highlight it.</p>
+        <div id="chart1"></div>
+      </article>
+
+      <!-- chart2 - scatter -->
+      <article class="chart-card">
+        <h2>Relationship between likes and subscribers</h2>
+        <div class="controls">
+          <button type="button" class="btn" id="c2-clear">Clear selection</button>
+          <span id="c2-msg" class="msg">Drag on the chart to select channels.</span>
+        </div>
+        <div id="chart2"></div>
+      </article>
+
+      <!-- chart3-bar -->
+      <article class="chart-card">
+        <h2>Number of youtubers by country</h2>
+        <div class="controls">
+          <label><input type="radio" name="c3style" value="solid" checked> Solid bars</label>
+          <label><input type="radio" name="c3style" value="outline"> Outline bars</label>
+        </div>
+        <div id="chart3"></div>
+      </article>
+
+      <!-- chart4-line -->
+      <article class="chart-card">
+        <h2>Top 5 channels: average views per year</h2>
+        <div class="controls">
+          <button type="button" class="btn" id="c4-in">+</button>
+          <button type="button" class="btn" id="c4-out">−</button>
+          <button type="button" class="btn" id="c4-reset">Reset zoom</button>
+          <span class="msg">Drag to pan, Ctrl + scroll to zoom.</span>
+        </div>
+        <div id="chart4"></div>
+      </article>
+
+      <!-- chart5-groupbar -->
+      <article class="chart-card">
+        <h2>Top 5 channels: quarterly income</h2>
+        <div id="chart5"></div>
+      </article>
+
+      <!-- chart6- -->
+      <article class="chart-card">
+        <h2 id="chart6-title">Number of channels by category in IN</h2>
+        <div class="controls">
+          <label class="c6-text">Country code:
+            <input type="text" id="c6-input" list="c6-list" value="IN" maxlength="2" autocomplete="off">
+            <datalist id="c6-list"></datalist>
+          </label>
+          <label class="c6-pick">Country:
+            <select id="c6-select"></select>
+          </label>
+          <span id="c6-msg" class="msg"></span>
+        </div>
+        <div id="chart6"></div>
+      </article>
+
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip"></div>
+
+  <script src="js/chart1.js"></script>
+  <script src="js/chart2.js"></script>
+  <script src="js/chart3.js"></script>
+  <script src="js/chart4.js"></script>
+  <script src="js/chart5.js"></script>
+  <script src="js/chart6.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
