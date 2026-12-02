@@ -56,7 +56,6 @@ function drawCategoryByCountry(data) {
       .attr("height", y.bandwidth())
       .attr("width", function (d) { return x(d.count); });
 
-    bindTip(bars, function (d) { return "<b>" + d.category + "</b><br>" + d.count + " channels in " + country; });
 
     var labels = g.selectAll(".c6-value")
       .data(rows, function (d) { return d.category; })

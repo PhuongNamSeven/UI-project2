@@ -44,9 +44,6 @@ function drawIncome(data) {
     .attr("fill", function (d) { return color(d.quarter); })
     .attr("width", function (d) { return x(d.value); });
 
-  bindTip(bars, function (d) {
-    return "<b>" + d.channel + "</b><br>" + d.label + ": " + d3.format(",.2f")(d.value);
-  });
 
   var legend = d3.select("#chart5").append("div").attr("class", "legend-row");
   var items = legend.selectAll("span").data(quarters).join("span");

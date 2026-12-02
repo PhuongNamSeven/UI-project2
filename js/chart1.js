@@ -64,10 +64,6 @@ function drawDonut(data) {
        .on("mouseleave", reset);
   slices.on("mouseenter", function (event, d) { highlight(d.data.category); })
         .on("mouseleave", reset);
-  bindTip(slices, function (d) {
-    return "<b>" + d.data.category + "</b><br>" + d.data.count + " channels (" +
-      Math.round(d.data.count / total * 100) + "%)";
-  });
 
   reset();
 }

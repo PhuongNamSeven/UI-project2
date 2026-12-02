@@ -28,8 +28,6 @@ body { margin:0; display:flex; min-height:100vh; background:var(--bg); color:var
 
 svg text { fill:var(--muted); font-size:12px; font-family:Georgia,"Times New Roman",serif; }
 svg .domain, svg .tick line { stroke:var(--border); }
-.tooltip { position:absolute; pointer-events:none; opacity:0; background:#000; color:#fff; z-index:10;
-  border:1px solid var(--c1); padding:6px 10px; font-size:12px; font-family:Georgia,serif; }
 
 .controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:8px; font-size:14px; color:var(--muted); }
 .controls label { cursor:pointer; }

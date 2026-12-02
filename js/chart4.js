@@ -59,9 +59,6 @@ function drawLine(yearly) {
     .attr("cx", function (d) { return zx(d.year); })
     .attr("cy", function (d) { return y(d.value); });
 
-  bindTip(dots, function (d) {
-    return "<b>" + d.name + "</b><br>" + d.year + ": " + d3.format(",")(d.value) + " views";
-  });
 
   var zoom = d3.zoom()
     .duration(0)

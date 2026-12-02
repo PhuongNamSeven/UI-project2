@@ -1,19 +1,8 @@
 var palette = ["#ff7119", "#64a8db", "#10b981", "#eab308", "#a78bfa"]; //color
-var tooltip = d3.select("#tooltip"); //pop-up message
 
 function axisNum(v) { return d3.format(".2~s")(v).replace("G", "B"); } // num
 function big(v) { return d3.format(".3s")(v).replace("G", "B"); } //num kpi
 function shorten(s, n) { return s.length > n ? s.slice(0, n - 1) + "…" : s; } // short name
-function bindTip(selection, html) { //info
-  selection
-    .on("mouseover mousemove", function (event, d) {
-      tooltip.html(html(d))
-        .style("opacity", 1)
-        .style("left", (event.pageX + 12) + "px")
-        .style("top", (event.pageY - 28) + "px");
-    })
-    .on("mouseleave", function () { tooltip.style("opacity", 0); });
-}
 
 Promise.all([
   d3.text("data/top_100_youtubers.csv"),

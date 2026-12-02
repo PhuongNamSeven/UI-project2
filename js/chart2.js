@@ -27,10 +27,6 @@ function drawScatter(data) {
     .attr("cy", function (d) { return y(d.Likes); })
     .attr("r", 5);
 
-  bindTip(dots, function (d) {
-    return "<b>" + d.ChannelName + "</b><br>Subscribers: " + d3.format(",")(d.followers) +
-      "<br>Likes: " + d3.format(",.0f")(d.Likes);
-  });
 
   var msg = d3.select("#c2-msg");
   var defaultMsg = "Drag on the chart to select channels.";
