@@ -27,6 +27,12 @@ function drawScatter(data) {
     .attr("cy", function (d) { return y(d.Likes); })
     .attr("r", 5);
 
+  // Show the channel name and values when hovering over a point.
+  dots.append("title").text(function (d) {
+    return d.ChannelName + "\nSubscribers: " + d3.format(",")(d.followers) +
+      "\nLikes: " + d3.format(",.2~f")(d.Likes);
+  });
+
 
   var msg = d3.select("#c2-msg");
   var defaultMsg = "Drag on the chart to select channels.";
