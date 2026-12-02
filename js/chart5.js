@@ -2,7 +2,7 @@ function drawIncome(data) {
   var top5 = data.slice(0, 5);
   var quarters = ["Income q1", "Income q2", "Income q3", "Income q4"];
   var quarterNames = ["Q1", "Q2", "Q3", "Q4"];
-  var qColors = ["#ff7119", "#64a8db", "#10b981", "#eab308"];
+  var qColors = ["#d45b0c", "#2878b5", "#07865e", "#a87900"];
 
   var W = 600, H = 420;
   var margin = { top: 20, right: 30, bottom: 55, left: 150 };

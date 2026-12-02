@@ -1,4 +1,4 @@
-var palette = ["#ff7119", "#64a8db", "#10b981", "#eab308", "#a78bfa"]; //color
+var palette = ["#d45b0c", "#2878b5", "#07865e", "#a87900", "#8053bf"]; //color
 
 function axisNum(v) { return d3.format(".2~s")(v).replace("G", "B"); } // num
 function big(v) { return d3.format(".3s")(v).replace("G", "B"); } //num kpi

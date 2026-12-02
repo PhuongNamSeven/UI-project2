@@ -6,7 +6,7 @@ function drawDonut(data) {
 
   var color = d3.scaleOrdinal() // map category and colors
     .domain(counts.map(function (d) { return d.category; }))
-    .range(["#ff7119", "#64a8db", "#10b981", "#eab308", "#a78bfa", "#f472b6", "#14b8a6", "#94a3b8", "#78716c"]);
+    .range(["#d45b0c", "#2878b5", "#07865e", "#a87900", "#8053bf", "#c43c80", "#087e76", "#64748b", "#78716c"]);
 
   // color for 1 channel
   var size = 300; 
@@ -23,7 +23,7 @@ function drawDonut(data) {
     .data(pie(counts)) //9 categoies
     .join("path")
     .attr("fill", function (d) { return color(d.data.category); })
-    .attr("stroke", "#262626")
+    .attr("stroke", "#fff")
     .attr("stroke-width", 2)
     .attr("d", arc);
 
