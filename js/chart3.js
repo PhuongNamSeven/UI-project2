@@ -38,7 +38,6 @@ function drawCountryBar(data) {
     .attr("text-anchor", "middle")
     .text(function (d) { return d.count; });
 
-  bindTip(bars, function (d) { return "<b>" + d.country + "</b><br>" + d.count + " youtubers"; });
 
   d3.selectAll("input[name='c3style']").on("change", function () {
     svg.classed("c3-outline", this.value === "outline");
