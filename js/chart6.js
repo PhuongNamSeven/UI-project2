@@ -1,7 +1,6 @@
 function drawCategoryByCountry(data) {
   var countries = Array.from(new Set(data.map(function (d) { return d.Country; }))).sort();
 
-  d3.select("#c6-list").selectAll("option").data(countries).join("option").attr("value", function (c) { return c; });
   d3.select("#c6-select").selectAll("option").data(countries).join("option")
     .attr("value", function (c) { return c; }).text(function (c) { return c; });
 
