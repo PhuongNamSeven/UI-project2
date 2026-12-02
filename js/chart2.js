@@ -25,11 +25,6 @@ function drawScatter(data) {
     .attr("class", "c2-dot")
     .attr("cx", function (d) { return x(d.followers); })
     .attr("cy", function (d) { return y(d.Likes); })
-    .attr("r", 0);
-
-  dots.transition()
-    .duration(700)
-    .delay(function (d, i) { return i * 8; })
     .attr("r", 5);
 
   bindTip(dots, function (d) {

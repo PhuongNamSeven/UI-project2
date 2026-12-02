@@ -27,14 +27,6 @@ function drawDonut(data) {
     .attr("stroke-width", 2)
     .attr("d", arc);
 
-  //animation
-  slices.transition()
-    .duration(1000)
-    .attrTween("d", function (d) {
-      var i = d3.interpolate({ startAngle: d.startAngle, endAngle: d.startAngle }, d);
-      return function (t) { return arc(i(t)); };
-    });
-
   var centerName = g.append("text").attr("class", "c1-center-name").attr("text-anchor", "middle").attr("y", -6);
   var centerValue = g.append("text").attr("class", "c1-center-value").attr("text-anchor", "middle").attr("y", 24);
 
@@ -50,7 +42,7 @@ function drawDonut(data) {
   });
 
   function reset() {
-    slices.transition("hl").duration(150).style("opacity", 1);
+    slices.style("opacity", 1);
     items.style("opacity", 1);
     centerName.text("Total channels");
     centerValue.text(total);
@@ -58,7 +50,7 @@ function drawDonut(data) {
 
   function highlight(category) {
     var d = counts.find(function (c) { return c.category === category; });
-    slices.transition("hl").duration(150)
+    slices
       .style("opacity", function (s) { return s.data.category === category ? 1 : 0.2; });
     items.style("opacity", function (c) { return c.category === category ? 1 : 0.35; });
     centerName.text(shortName(category));

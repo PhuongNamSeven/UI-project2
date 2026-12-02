@@ -51,32 +51,20 @@ function drawLine(yearly) {
     .attr("stroke", function (s) { return color(s.name); })
     .attr("d", function (s) { return line(s.values); });
 
-  paths.each(function () {
-    var len = this.getTotalLength();
-    d3.select(this)
-      .attr("stroke-dasharray", len + " " + len)
-      .attr("stroke-dashoffset", len)
-      .transition().duration(1500)
-      .attr("stroke-dashoffset", 0)
-      .on("end", function () { d3.select(this).attr("stroke-dasharray", null); });
-  });
-
   var dots = groups.selectAll("circle")
     .data(function (s) { return s.values; })
     .join("circle")
     .attr("r", 4.5)
     .attr("fill", function (d) { return color(d.name); })
     .attr("cx", function (d) { return zx(d.year); })
-    .attr("cy", function (d) { return y(d.value); })
-    .style("opacity", 0);
-
-  dots.transition().delay(1500).duration(400).style("opacity", 1);
+    .attr("cy", function (d) { return y(d.value); });
 
   bindTip(dots, function (d) {
     return "<b>" + d.name + "</b><br>" + d.year + ": " + d3.format(",")(d.value) + " views";
   });
 
   var zoom = d3.zoom()
+    .duration(0)
     .scaleExtent([1, 6])
     .extent([[0, 0], [w, h]])
     .translateExtent([[0, 0], [w, h]])
@@ -93,9 +81,9 @@ function drawLine(yearly) {
 
   g.call(zoom);
 
-  d3.select("#c4-in").on("click", function () { g.transition().duration(300).call(zoom.scaleBy, 1.6); });
-  d3.select("#c4-out").on("click", function () { g.transition().duration(300).call(zoom.scaleBy, 1 / 1.6); });
-  d3.select("#c4-reset").on("click", function () { g.transition().duration(300).call(zoom.transform, d3.zoomIdentity); });
+  d3.select("#c4-in").on("click", function () { g.call(zoom.scaleBy, 1.6); });
+  d3.select("#c4-out").on("click", function () { g.call(zoom.scaleBy, 1 / 1.6); });
+  d3.select("#c4-reset").on("click", function () { g.call(zoom.transform, d3.zoomIdentity); });
 
   var legend = d3.select("#chart4").append("div").attr("class", "legend-row");
   var items = legend.selectAll("span").data(names).join("span").style("cursor", "default");
@@ -103,10 +91,10 @@ function drawLine(yearly) {
   items.append("span").text(function (n) { return n; });
 
   items.on("mouseenter", function (event, n) {
-    groups.transition("hl").duration(150).style("opacity", function (s) { return s.name === n ? 1 : 0.15; });
+    groups.style("opacity", function (s) { return s.name === n ? 1 : 0.15; });
     items.style("opacity", function (m) { return m === n ? 1 : 0.4; });
   }).on("mouseleave", function () {
-    groups.transition("hl").duration(150).style("opacity", 1);
+    groups.style("opacity", 1);
     items.style("opacity", 1);
   });
 }

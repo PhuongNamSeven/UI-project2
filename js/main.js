@@ -34,13 +34,8 @@ Promise.all([
   drawCategoryByCountry(channels);
 });
 
-//animation
-function animateNumber(selector, target, format) {
-  var el = d3.select(selector);
-  el.transition().duration(1200).tween("text", function () {
-    var i = d3.interpolateNumber(0, target);
-    return function (t) { el.text(format(i(t))); };
-  });
+function showNumber(selector, target, format) {
+  d3.select(selector).text(format(target));
 }
 
 function drawKPIs(data) {
@@ -51,16 +46,16 @@ function drawKPIs(data) {
   );
   var topCategory = d3.greatest(byCategory, function (d) { return d[1]; });
   d3.select("#kpi-category").text(topCategory[0]);
-  animateNumber("#kpi-category-sub", topCategory[1], function (v) { return big(v) + " followers"; });
+  showNumber("#kpi-category-sub", topCategory[1], function (v) { return big(v) + " followers"; });
 
   var byCountry = d3.rollups(data, function (v) { return v.length; }, function (d) { return d.Country; });
   var topCountry = d3.greatest(byCountry, function (d) { return d[1]; });
   d3.select("#kpi-country").text(topCountry[0]);
-  animateNumber("#kpi-country-sub", topCountry[1], function (v) { return Math.round(v) + " youtubers"; });
+  showNumber("#kpi-country-sub", topCountry[1], function (v) { return Math.round(v) + " youtubers"; });
 
   var topChannel = d3.greatest(data, function (d) { return d.followers; });
   d3.select("#kpi-channel").text(topChannel.ChannelName);
-  animateNumber("#kpi-channel-sub", topChannel.followers, function (v) { return big(v) + " subscribers"; });
+  showNumber("#kpi-channel-sub", topChannel.followers, function (v) { return big(v) + " subscribers"; });
 }
 
 d3.selectAll(".nav-link").on("click", function () {

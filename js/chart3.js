@@ -26,12 +26,6 @@ function drawCountryBar(data) {
     .attr("class", "c3-bar")
     .attr("x", function (d) { return x(d.country); })
     .attr("width", x.bandwidth())
-    .attr("y", h)
-    .attr("height", 0);
-
-  bars.transition()
-    .duration(800)
-    .delay(function (d, i) { return i * 50; })
     .attr("y", function (d) { return y(d.count); })
     .attr("height", function (d) { return h - y(d.count); });
 
@@ -42,10 +36,7 @@ function drawCountryBar(data) {
     .attr("x", function (d) { return x(d.country) + x.bandwidth() / 2; })
     .attr("y", function (d) { return y(d.count) - 5; })
     .attr("text-anchor", "middle")
-    .style("opacity", 0)
-    .text(function (d) { return d.count; })
-    .transition().delay(900).duration(400)
-    .style("opacity", 1);
+    .text(function (d) { return d.count; });
 
   bindTip(bars, function (d) { return "<b>" + d.country + "</b><br>" + d.count + " youtubers"; });
 

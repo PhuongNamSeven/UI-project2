@@ -36,23 +36,23 @@ function drawCategoryByCountry(data) {
 
     d3.select("#chart6-title").text("Number of channels by category in " + country);
 
-    gx.transition().duration(700).call(d3.axisBottom(x).tickValues(x.ticks(5).filter(Number.isInteger)).tickFormat(d3.format("d")));
-    gy.transition().duration(700).call(d3.axisLeft(y).tickFormat(function (s) { return shorten(s, 16); }));
+    gx.call(d3.axisBottom(x).tickValues(x.ticks(5).filter(Number.isInteger)).tickFormat(d3.format("d")));
+    gy.call(d3.axisLeft(y).tickFormat(function (s) { return shorten(s, 16); }));
 
     var bars = g.selectAll(".c6-bar")
       .data(rows, function (d) { return d.category; })
       .join(
         function (enter) {
           return enter.append("rect").attr("class", "c6-bar")
-            .attr("x", 0).attr("width", 0)
+            .attr("x", 0)
             .attr("y", function (d) { return y(d.category); })
             .attr("height", y.bandwidth());
         },
         function (upd) { return upd; },
-        function (exit) { return exit.transition().duration(400).attr("width", 0).remove(); }
+        function (exit) { return exit.remove(); }
       );
 
-    bars.transition().duration(700)
+    bars
       .attr("y", function (d) { return y(d.category); })
       .attr("height", y.bandwidth())
       .attr("width", function (d) { return x(d.count); });
@@ -64,7 +64,7 @@ function drawCategoryByCountry(data) {
       .join(
         function (enter) {
           return enter.append("text").attr("class", "c6-value")
-            .attr("x", 0).attr("dx", 6).style("opacity", 0)
+            .attr("dx", 6)
             .attr("y", function (d) { return y(d.category) + y.bandwidth() / 2 + 4; });
         },
         function (upd) { return upd; },
@@ -72,7 +72,6 @@ function drawCategoryByCountry(data) {
       );
 
     labels.text(function (d) { return d.count; })
-      .transition().duration(700)
       .attr("x", function (d) { return x(d.count); })
       .attr("y", function (d) { return y(d.category) + y.bandwidth() / 2 + 4; })
       .style("opacity", 1);

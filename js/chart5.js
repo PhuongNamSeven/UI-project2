@@ -41,12 +41,7 @@ function drawIncome(data) {
     .attr("y", function (d) { return y1(d.quarter); })
     .attr("height", y1.bandwidth())
     .attr("x", 0)
-    .attr("width", 0)
-    .attr("fill", function (d) { return color(d.quarter); });
-
-  bars.transition()
-    .duration(900)
-    .delay(function (d, i) { return i * 70; })
+    .attr("fill", function (d) { return color(d.quarter); })
     .attr("width", function (d) { return x(d.value); });
 
   bindTip(bars, function (d) {
